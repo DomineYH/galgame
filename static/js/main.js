@@ -56,14 +56,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     }, { once: true });
 
     // Initialize game
-    game = new Game();
+    game = new Game('game-canvas');
 
     // Fetch initial high scores
     await game.fetchHighScores();
 
     // Set up UI event handlers
     setupUIHandlers();
+
+    // Set up global keyboard event handlers
+    setupGlobalKeyHandlers();
 });
+
+/**
+ * Set up global keyboard event handlers
+ */
+function setupGlobalKeyHandlers() {
+    // Handle Space key for starting game from start screen
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+            // Only start game if we're on the start screen
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.classList.contains('active')) {
+                // Prevent default (scrolling)
+                e.preventDefault();
+                // Start the game
+                game.start();
+            }
+        }
+    });
+}
 
 function setupUIHandlers() {
     // Start button
