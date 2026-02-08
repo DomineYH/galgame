@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galgame - Retro Arcade Shooter</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="title-container">
+                <h1 class="game-title">GALGAME</h1>
+                <p class="subtitle">RETRO ARCADE SHOOTER</p>
+            </div>
+            <div class="menu-buttons">
+                <button id="start-btn" class="menu-btn">START GAME</button>
+                <button id="help-btn" class="menu-btn">HOW TO PLAY</button>
+                <button id="rankings-btn" class="menu-btn">RANKINGS</button>
+            </div>
+            <div class="credits">
+                <p>Press SPACE to start</p>
+                <p>Arrow Keys or WASD to move | SPACE to shoot</p>
+            </div>
+        </div>
+
+        <!-- Help Screen -->
+        <div id="help-screen" class="screen">
+            <div class="help-content">
+                <h2>HOW TO PLAY</h2>
+                <div class="help-section">
+                    <h3>CONTROLS</h3>
+                    <ul>
+                        <li><strong>Arrow Keys / WASD</strong> - Move ship</li>
+                        <li><strong>SPACE</strong> - Shoot</li>
+                        <li><strong>P</strong> - Pause game</li>
+                        <li><strong>M</strong> - Toggle sound</li>
+                    </ul>
+                </div>
+                <div class="help-section">
+                    <h3>GAMEPLAY</h3>
+                    <ul>
+                        <li>Destroy enemies to score points</li>
+                        <li>Collect power-ups for upgrades</li>
+                        <li>Defeat the boss to advance stages</li>
+                        <li>Avoid enemy bullets and collisions</li>
+                    </ul>
+                </div>
+                <div class="help-section">
+                    <h3>SCORING</h3>
+                    <ul>
+                        <li>Basic Enemy: 100 points</li>
+                        <li>Fast Enemy: 200 points</li>
+                        <li>Tough Enemy: 300 points</li>
+                        <li>Boss: 5000 points</li>
+                        <li>Power-up: 500 points</li>
+                    </ul>
+                </div>
+                <button id="back-from-help-btn" class="menu-btn">BACK</button>
+            </div>
+        </div>
+
+        <!-- Rankings Screen -->
+        <div id="rankings-screen" class="screen">
+            <div class="rankings-content">
+                <h2>TOP RANKINGS</h2>
+                <div id="rankings-list" class="rankings-list">
+                    <p>Loading rankings...</p>
+                </div>
+                <button id="back-from-rankings-btn" class="menu-btn">BACK</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score-display">
+                    <span>SCORE: </span><span id="score">0</span>
+                </div>
+                <div class="lives-display">
+                    <span>LIVES: </span><span id="lives">3</span>
+                </div>
+                <div class="stage-display">
+                    <span>STAGE: </span><span id="stage">1</span>
+                </div>
+                <button id="pause-btn" class="pause-btn">PAUSE</button>
+            </div>
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+            <div class="game-footer">
+                <p>P - Pause | M - Mute</p>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="pause-content">
+                <h2>PAUSED</h2>
+                <button id="resume-btn" class="menu-btn">RESUME</button>
+                <button id="quit-btn" class="menu-btn">QUIT TO MENU</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen overlay">
+            <div class="gameover-content">
+                <h2>GAME OVER</h2>
+                <div class="final-score">
+                    <p>FINAL SCORE: <span id="final-score">0</span></p>
+                    <p>STAGE REACHED: <span id="final-stage">1</span></p>
+                </div>
+                <div id="high-score-form" class="high-score-form">
+                    <h3>NEW HIGH SCORE!</h3>
+                    <input type="text" id="player-name" placeholder="Enter your name" maxlength="10">
+                    <button id="submit-score-btn" class="menu-btn">SUBMIT</button>
+                </div>
+                <div class="menu-buttons">
+                    <button id="restart-btn" class="menu-btn">PLAY AGAIN</button>
+                    <button id="menu-btn" class="menu-btn">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/sound.js"></script>
+    <script src="/static/js/sprite_loader.js"></script>
+    <script src="/static/js/effects.js"></script>
+    <script src="/static/js/game.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

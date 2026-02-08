@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GALGAME - Retro Arcade Shooter{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-arcade-dark min-h-screen flex flex-col">
+    {% block content %}{% endblock %}
+
+    <footer class="text-center py-4 text-cyan-400 text-sm mt-auto border-t border-cyan-900/30">
+        <p class="glow-text">GALGAME &copy; 2024 | Retro Arcade Shooter</p>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

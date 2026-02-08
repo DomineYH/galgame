@@ -1,0 +1,51 @@
+{
+  "player": {
+    "file": "player.png",
+    "width": 48,
+    "height": 48,
+    "frames": 1,
+    "origin": {"x": 24, "y": 24}
+  },
+  "enemy": {
+    "file": "enemy.png",
+    "width": 32,
+    "height": 32,
+    "frames": 1,
+    "origin": {"x": 16, "y": 16}
+  },
+  "boss": {
+    "file": "boss.png",
+    "width": 96,
+    "height": 96,
+    "frames": 1,
+    "origin": {"x": 48, "y": 48}
+  },
+  "projectile": {
+    "file": "projectile.png",
+    "width": 8,
+    "height": 16,
+    "frames": 1,
+    "origin": {"x": 4, "y": 8}
+  },
+  "enemy_projectile": {
+    "file": "enemy_projectile.png",
+    "width": 8,
+    "height": 16,
+    "frames": 1,
+    "origin": {"x": 4, "y": 8}
+  },
+  "powerup": {
+    "file": "powerup.png",
+    "width": 24,
+    "height": 24,
+    "frames": 1,
+    "origin": {"x": 12, "y": 12}
+  },
+  "explosion": {
+    "file": "explosion.png",
+    "width": 48,
+    "height": 48,
+    "frames": 1,
+    "origin": {"x": 24, "y": 24}
+  }
+}

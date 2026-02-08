@@ -1,0 +1,458 @@
+/* ==========================================
+   GALGAME - Retro Arcade Style CSS
+   ========================================== */
+
+/* CSS Variables for Theme */
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-darker: #0f0f1a;
+    --cyan: #00ffff;
+    --magenta: #ff00ff;
+    --pink: #ff0099;
+    --yellow: #ffff00;
+    --green: #00ff00;
+    --red: #ff0000;
+    --orange: #ff6600;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: var(--bg-dark);
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: var(--cyan);
+    overflow-x: hidden;
+}
+
+/* Utility Classes */
+.bg-arcade-dark {
+    background-color: var(--bg-dark);
+}
+
+.text-cyan-400 {
+    color: var(--cyan);
+}
+
+.text-magenta {
+    color: var(--magenta);
+}
+
+.text-pink-400 {
+    color: var(--pink);
+}
+
+.text-yellow-400 {
+    color: var(--yellow);
+}
+
+.text-green-400 {
+    color: var(--green);
+}
+
+.text-red-400 {
+    color: var(--red);
+}
+
+.border-cyan-500 {
+    border-color: var(--cyan);
+}
+
+.border-cyan-900 {
+    border-color: rgba(0, 255, 255, 0.2);
+}
+
+/* Neon Glow Text Effect */
+.glow-text {
+    text-shadow:
+        0 0 5px currentColor,
+        0 0 10px currentColor,
+        0 0 20px currentColor;
+}
+
+/* Game Title with Neon Effect */
+.game-title {
+    background: linear-gradient(
+        to bottom,
+        var(--cyan) 0%,
+        var(--magenta) 50%,
+        var(--yellow) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow:
+        0 0 10px var(--cyan),
+        0 0 20px var(--magenta),
+        0 0 30px var(--cyan),
+        0 0 40px var(--magenta);
+    animation: titlePulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px var(--cyan)) drop-shadow(0 0 20px var(--magenta));
+}
+
+@keyframes titlePulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px var(--cyan)) drop-shadow(0 0 20px var(--magenta));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px var(--cyan)) drop-shadow(0 0 40px var(--magenta)) drop-shadow(0 0 60px var(--yellow));
+    }
+}
+
+/* Arcade Panel */
+.arcade-panel {
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.95), rgba(15, 15, 26, 0.98));
+    border: 2px solid var(--cyan);
+    box-shadow:
+        0 0 10px var(--cyan),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    position: relative;
+}
+
+.arcade-panel::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--cyan), var(--magenta), var(--yellow), var(--cyan));
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.5;
+    filter: blur(10px);
+}
+
+/* Input Styles */
+input[type="text"] {
+    font-family: 'Courier New', monospace;
+    background: rgba(15, 15, 26, 0.8);
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    padding: 10px 15px;
+    font-size: 1.2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--magenta);
+    box-shadow: 0 0 20px var(--magenta);
+}
+
+input[type="text"]::placeholder {
+    color: rgba(0, 255, 255, 0.4);
+}
+
+/* Button Base Styles */
+button, .btn {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before, .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before, .btn:hover::before {
+    left: 100%;
+}
+
+/* Arcade Button Styles */
+.arcade-btn {
+    background: linear-gradient(145deg, #2a2a4e, #1a1a2e);
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow:
+        0 0 10px rgba(0, 255, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.arcade-btn:hover {
+    background: linear-gradient(145deg, #3a3a5e, #2a2a3e);
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 40px rgba(0, 255, 255, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.arcade-btn:active {
+    transform: translateY(0);
+    box-shadow:
+        0 0 10px var(--cyan),
+        inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Difficulty Buttons */
+.difficulty-btn {
+    background: transparent;
+    border-width: 2px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.difficulty-btn:hover {
+    transform: scale(1.1);
+}
+
+.difficulty-btn[data-difficulty="easy"] {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.difficulty-btn[data-difficulty="easy"]:hover {
+    background: var(--green);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--green);
+}
+
+.difficulty-btn[data-difficulty="normal"] {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.difficulty-btn[data-difficulty="normal"]:hover {
+    background: var(--yellow);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--yellow);
+}
+
+.difficulty-btn[data-difficulty="hard"] {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.difficulty-btn[data-difficulty="hard"]:hover {
+    background: var(--red);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--red);
+}
+
+.difficulty-btn.selected {
+    animation: selectedPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes selectedPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Game Container */
+.game-container {
+    background-color: var(--bg-darker);
+    min-height: 100vh;
+}
+
+/* Canvas Styling */
+canvas {
+    display: block;
+    background-color: #000;
+    image-rendering: pixelated;
+}
+
+/* UI Overlay */
+#gameUI {
+    z-index: 10;
+}
+
+#gameUI > div {
+    text-shadow:
+        0 0 5px currentColor,
+        0 0 10px currentColor;
+}
+
+#gameUI span {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* Screen Overlays */
+#startScreen,
+#pauseScreen,
+#gameOverScreen {
+    z-index: 100;
+}
+
+/* Scanline Effect */
+.scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+}
+
+/* CRT Flicker Effect */
+@keyframes crtFlicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.99; }
+    10% { opacity: 0.94; }
+    15% { opacity: 0.98; }
+    20% { opacity: 0.96; }
+    25% { opacity: 0.99; }
+    30% { opacity: 0.95; }
+    35% { opacity: 0.97; }
+    40% { opacity: 0.99; }
+    45% { opacity: 0.94; }
+    50% { opacity: 0.98; }
+    55% { opacity: 0.96; }
+    60% { opacity: 0.99; }
+    65% { opacity: 0.95; }
+    70% { opacity: 0.97; }
+    75% { opacity: 0.99; }
+    80% { opacity: 0.94; }
+    85% { opacity: 0.98; }
+    90% { opacity: 0.96; }
+    95% { opacity: 0.99; }
+    100% { opacity: 0.97; }
+}
+
+.crt-effect {
+    animation: crtFlicker 0.15s infinite;
+}
+
+/* Link Styles */
+a {
+    color: var(--yellow);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--yellow), 0 0 20px var(--cyan);
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid rgba(0, 255, 255, 0.2);
+    background: linear-gradient(to bottom, transparent, rgba(15, 15, 26, 0.5));
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 3rem;
+    }
+
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #gameUI {
+        width: 100% !important;
+        padding: 0 10px !important;
+    }
+
+    #gameUI > div {
+        font-size: 0.9rem;
+    }
+}
+
+/* Loading Animation */
+@keyframes loading {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--cyan);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: loading 1s linear infinite;
+}
+
+/* Rank Table Styles */
+.rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.rank-table th,
+.rank-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.rank-table th {
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--yellow);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.rank-table tr:hover {
+    background: rgba(255, 0, 255, 0.1);
+}
+
+.rank-table tr:nth-child(1) td {
+    color: var(--yellow);
+    text-shadow: 0 0 10px var(--yellow);
+}
+
+.rank-table tr:nth-child(2) td {
+    color: var(--cyan);
+}
+
+.rank-table tr:nth-child(3) td {
+    color: var(--magenta);
+}
+
+/* Score Counter Animation */
+@keyframes scoreCount {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.score-update {
+    animation: scoreCount 0.3s ease;
+}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}GALGAME - Rankings{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[80vh] px-4 py-8">
+    <!-- Game Title -->
+    <h1 class="game-title text-4xl md:text-6xl font-bold mb-8 tracking-wider">
+        RANKINGS
+    </h1>
+
+    <!-- Filter Buttons -->
+    <div class="flex justify-center gap-4 mb-8">
+        <button onclick="filterRankings('all')" class="filter-btn px-4 py-2 bg-transparent border-2 border-cyan-500 text-cyan-400 rounded hover:bg-cyan-500 hover:text-white transition-all font-bold" data-filter="all">
+            ALL
+        </button>
+        <button onclick="filterRankings('easy')" class="filter-btn px-4 py-2 bg-transparent border-2 border-green-500 text-green-400 rounded hover:bg-green-500 hover:text-white transition-all font-bold" data-filter="easy">
+            EASY
+        </button>
+        <button onclick="filterRankings('normal')" class="filter-btn px-4 py-2 bg-transparent border-2 border-yellow-500 text-yellow-400 rounded hover:bg-yellow-500 hover:text-white transition-all font-bold selected" data-filter="normal">
+            NORMAL
+        </button>
+        <button onclick="filterRankings('hard')" class="filter-btn px-4 py-2 bg-transparent border-2 border-red-500 text-red-400 rounded hover:bg-red-500 hover:text-white transition-all font-bold" data-filter="hard">
+            HARD
+        </button>
+    </div>
+
+    <!-- Rankings Table -->
+    <div class="arcade-panel p-6 rounded-lg max-w-2xl w-full">
+        <div class="overflow-x-auto">
+            <table class="rank-table w-full">
+                <thead>
+                    <tr>
+                        <th class="text-center">#</th>
+                        <th>PLAYER</th>
+                        <th class="text-center">SCORE</th>
+                        <th class="text-center">STAGE</th>
+                        <th class="text-center">DIFFICULTY</th>
+                        <th class="text-center">DATE</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingsBody">
+                    {% if rankings %}
+                        {% for rank in rankings %}
+                        <tr class="rank-row" data-difficulty="{{ rank.difficulty }}">
+                            <td class="text-center font-bold">{{ loop.index }}</td>
+                            <td class="glow-text">{{ rank.player_name }}</td>
+                            <td class="text-center font-mono">{{ rank.score }}</td>
+                            <td class="text-center">{{ rank.stage }}</td>
+                            <td class="text-center">
+                                <span class="px-2 py-1 rounded text-xs font-bold
+                                    {% if rank.difficulty == 'easy' %}bg-green-900 text-green-400
+                                    {% elif rank.difficulty == 'normal' %}bg-yellow-900 text-yellow-400
+                                    {% else %}bg-red-900 text-red-400{% endif %}">
+                                    {{ rank.difficulty|upper }}
+                                </span>
+                            </td>
+                            <td class="text-center text-sm text-cyan-600">{{ rank.played_at[:10] }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-8 text-cyan-400">
+                                No rankings yet. Be the first!
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-8">
+        <a href="/" class="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-magenta text-white text-lg font-bold rounded hover:shadow-[0_0_30px_#ff00ff] transition-all">
+            BACK TO MENU
+        </a>
+    </div>
+</div>
+
+<script>
+function filterRankings(difficulty) {
+    const rows = document.querySelectorAll('.rank-row');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    // Update button states
+    buttons.forEach(btn => {
+        btn.classList.remove('selected');
+        if (btn.dataset.filter === difficulty) {
+            btn.classList.add('selected');
+        }
+    });
+
+    // Filter rows
+    rows.forEach(row => {
+        if (difficulty === 'all' || row.dataset.difficulty === difficulty) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+</script>
+
+<style>
+.filter-btn.selected {
+    box-shadow: 0 0 15px currentColor;
+}
+</style>
+{% endblock %}

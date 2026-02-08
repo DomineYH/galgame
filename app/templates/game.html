@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}GALGAME - Playing{% endblock %}
+
+{% block extra_head %}
+<style>
+    body {
+        overflow: hidden;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-container relative flex items-center justify-center min-h-screen">
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas" width="640" height="800" class="border-2 border-cyan-500 shadow-[0_0_30px_#00ffff]"></canvas>
+
+    <!-- UI Overlay -->
+    <div id="gameUI" class="absolute top-4 left-1/2 transform -translate-x-1/2 flex justify-between w-[640px] px-4 pointer-events-none">
+        <!-- Score -->
+        <div class="text-cyan-400">
+            <span class="text-sm">SCORE</span>
+            <div id="scoreDisplay" class="text-2xl font-bold glow-text">000000</div>
+        </div>
+
+        <!-- Lives -->
+        <div class="text-magenta">
+            <span class="text-sm text-pink-400">LIVES</span>
+            <div id="livesDisplay" class="text-2xl font-bold text-pink-400 glow-text">3</div>
+        </div>
+
+        <!-- Stage -->
+        <div class="text-yellow-400">
+            <span class="text-sm">STAGE</span>
+            <div id="stageDisplay" class="text-2xl font-bold glow-text">1</div>
+        </div>
+
+        <!-- Weapon Level -->
+        <div class="text-green-400">
+            <span class="text-sm">WEAPON</span>
+            <div id="weaponDisplay" class="text-2xl font-bold glow-text">LV.1</div>
+        </div>
+    </div>
+
+    <!-- Start Screen Overlay -->
+    <div id="startScreen" class="absolute inset-0 bg-black/80 flex items-center justify-center">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold text-cyan-400 mb-8 glow-text">READY?</h2>
+            <p class="text-yellow-400 mb-4">Player: <span id="startPlayerName">{{ player_name }}</span></p>
+            <p class="text-yellow-400 mb-8">Difficulty: <span id="startDifficulty">{{ difficulty|title }}</span></p>
+            <button id="startBtn" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-magenta text-white text-xl font-bold rounded hover:shadow-[0_0_30px_#ff00ff] transition-all">
+                START
+            </button>
+            <p class="text-cyan-600 mt-6 text-sm">Press SPACE to start</p>
+        </div>
+    </div>
+
+    <!-- Pause Screen Overlay -->
+    <div id="pauseScreen" class="hidden absolute inset-0 bg-black/80 flex items-center justify-center">
+        <div class="text-center">
+            <h2 class="text-5xl font-bold text-yellow-400 mb-8 glow-text">PAUSED</h2>
+            <button id="resumeBtn" class="block mx-auto mb-4 px-8 py-3 bg-cyan-600 text-white text-lg font-bold rounded hover:bg-cyan-500 transition-all">
+                RESUME
+            </button>
+            <a href="/" class="block px-8 py-3 bg-magenta text-white text-lg font-bold rounded hover:bg-pink-600 transition-all">
+                QUIT TO MENU
+            </a>
+            <p class="text-cyan-600 mt-6 text-sm">Press P or ESC to resume</p>
+        </div>
+    </div>
+
+    <!-- Game Over Screen Overlay -->
+    <div id="gameOverScreen" class="hidden absolute inset-0 bg-black/90 flex items-center justify-center">
+        <div class="text-center">
+            <h2 class="text-5xl font-bold text-red-500 mb-4 glow-text">GAME OVER</h2>
+            <p class="text-cyan-400 text-xl mb-2">Final Score</p>
+            <p id="finalScore" class="text-4xl font-bold text-yellow-400 mb-8 glow-text">0</p>
+            <div id="newHighScore" class="hidden text-magenta text-xl mb-4 glow-text">
+                NEW HIGH SCORE!
+            </div>
+            <form action="/game" method="GET" class="mb-4">
+                <button type="submit" class="block mx-auto mb-4 px-8 py-3 bg-cyan-600 text-white text-lg font-bold rounded hover:bg-cyan-500 transition-all">
+                    PLAY AGAIN
+                </button>
+            </form>
+            <a href="/" class="block px-8 py-3 bg-magenta text-white text-lg font-bold rounded hover:bg-pink-600 transition-all">
+                MAIN MENU
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/game.js"></script>
+<script>
+// Initialize game with server-side data
+const gameConfig = {
+    playerName: {{ player_name|tojson }},
+    difficulty: {{ difficulty|tojson }},
+    canvasId: 'gameCanvas'
+};
+</script>
+{% endblock %}
