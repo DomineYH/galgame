@@ -11,61 +11,66 @@
 
     <!-- Menu Container -->
     <div class="arcade-panel p-8 rounded-lg max-w-md w-full">
-        <!-- Player Name Input -->
-        <div class="mb-6">
-            <label for="player_name" class="block text-cyan-400 mb-2 text-lg glow-text">
-                ENTER YOUR NAME
-            </label>
-            <input
-                type="text"
-                id="player_name"
-                name="player_name"
-                maxlength="10"
-                class="w-full px-4 py-3 bg-arcade-dark border-2 border-cyan-500 rounded text-cyan-300 text-center text-xl focus:outline-none focus:border-magenta focus:shadow-[0_0_20px_#ff00ff] transition-all"
-                placeholder="PLAYER"
-                autocomplete="off"
-            >
-        </div>
+        <form action="/game" method="POST" id="game_form">
+            <!-- Player Name Input -->
+            <div class="mb-6">
+                <label for="player_name_display" class="block text-cyan-400 mb-2 text-lg glow-text">
+                    ENTER YOUR NAME
+                </label>
+                <input
+                    type="text"
+                    id="player_name_display"
+                    maxlength="10"
+                    class="w-full px-4 py-3 bg-arcade-dark border-2 border-cyan-500 rounded text-cyan-300 text-center text-xl focus:outline-none focus:border-magenta focus:shadow-[0_0_20px_#ff00ff] transition-all"
+                    placeholder="PLAYER"
+                    autocomplete="off"
+                >
+                <input type="hidden" id="player_name" name="player_name" value="">
+            </div>
 
-        <!-- Difficulty Selection -->
-        <div class="mb-8">
-            <label class="block text-cyan-400 mb-3 text-lg glow-text">
-                SELECT DIFFICULTY
-            </label>
-            <div class="flex justify-center gap-4">
+            <!-- Difficulty Selection -->
+            <div class="mb-8">
+                <label class="block text-cyan-400 mb-3 text-lg glow-text">
+                    SELECT DIFFICULTY
+                </label>
+                <div class="flex justify-center gap-4">
+                    <button
+                        type="button"
+                        class="difficulty-btn px-6 py-3 bg-transparent border-2 border-green-500 text-green-400 rounded hover:bg-green-500 hover:text-white hover:shadow-[0_0_20px_#00ff00] transition-all font-bold"
+                        data-difficulty="easy"
+                    >
+                        EASY
+                    </button>
+                    <button
+                        type="button"
+                        class="difficulty-btn px-6 py-3 bg-transparent border-2 border-yellow-500 text-yellow-400 rounded hover:bg-yellow-500 hover:text-white hover:shadow-[0_0_20px_#ffff00] transition-all font-bold selected"
+                        data-difficulty="normal"
+                    >
+                        NORMAL
+                    </button>
+                    <button
+                        type="button"
+                        class="difficulty-btn px-6 py-3 bg-transparent border-2 border-red-500 text-red-400 rounded hover:bg-red-500 hover:text-white hover:shadow-[0_0_20px_#ff0000] transition-all font-bold"
+                        data-difficulty="hard"
+                    >
+                        HARD
+                    </button>
+                </div>
+                <input type="hidden" id="difficulty" name="difficulty" value="normal">
+            </div>
+
+            <!-- CSRF Token -->
+            <input type="hidden" id="csrf_token" name="csrf_token" value="">
+
+            <!-- Start Game Button -->
+            <div class="mb-6">
                 <button
-                    type="button"
-                    class="difficulty-btn px-6 py-3 bg-transparent border-2 border-green-500 text-green-400 rounded hover:bg-green-500 hover:text-white hover:shadow-[0_0_20px_#00ff00] transition-all font-bold"
-                    data-difficulty="easy"
+                    type="submit"
+                    class="w-full py-4 bg-gradient-to-r from-cyan-500 to-magenta text-white text-2xl font-bold rounded hover:from-cyan-400 hover:to-pink-400 hover:shadow-[0_0_30px_#ff00ff] transition-all transform hover:scale-105 active:scale-95"
                 >
-                    EASY
-                </button>
-                <button
-                    type="button"
-                    class="difficulty-btn px-6 py-3 bg-transparent border-2 border-yellow-500 text-yellow-400 rounded hover:bg-yellow-500 hover:text-white hover:shadow-[0_0_20px_#ffff00] transition-all font-bold selected"
-                    data-difficulty="normal"
-                >
-                    NORMAL
-                </button>
-                <button
-                    type="button"
-                    class="difficulty-btn px-6 py-3 bg-transparent border-2 border-red-500 text-red-400 rounded hover:bg-red-500 hover:text-white hover:shadow-[0_0_20px_#ff0000] transition-all font-bold"
-                    data-difficulty="hard"
-                >
-                    HARD
+                    START GAME
                 </button>
             </div>
-            <input type="hidden" id="difficulty" name="difficulty" value="normal">
-        </div>
-
-        <!-- Start Game Button -->
-        <form action="/game" method="POST" class="mb-6">
-            <button
-                type="submit"
-                class="w-full py-4 bg-gradient-to-r from-cyan-500 to-magenta text-white text-2xl font-bold rounded hover:from-cyan-400 hover:to-pink-400 hover:shadow-[0_0_30px_#ff00ff] transition-all transform hover:scale-105 active:scale-95"
-            >
-                START GAME
-            </button>
         </form>
 
         <!-- Rankings Link -->
@@ -89,8 +94,21 @@
 document.addEventListener('DOMContentLoaded', function() {
     const difficultyBtns = document.querySelectorAll('.difficulty-btn');
     const difficultyInput = document.getElementById('difficulty');
-    const form = document.querySelector('form[action="/game"]');
+    const playerNameDisplay = document.getElementById('player_name_display');
+    const playerNameInput = document.getElementById('player_name');
+    const csrfTokenInput = document.getElementById('csrf_token');
+    const form = document.getElementById('game_form');
 
+    // Get CSRF token from cookie and set it on page load
+    const csrfToken = document.cookie
+        .split(';')
+        .find(cookie => cookie.trim().startsWith('csrf_token='))
+        ?.split('=')[1];
+    if (csrfToken) {
+        csrfTokenInput.value = decodeURIComponent(csrfToken);
+    }
+
+    // Difficulty button selection
     difficultyBtns.forEach(btn => {
         btn.addEventListener('click', function() {
             difficultyBtns.forEach(b => b.classList.remove('selected', 'bg-opacity-30'));
@@ -99,21 +117,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add CSRF token to form submission
-    form.addEventListener('submit', function(e) {
-        // Get CSRF token from cookie
-        const csrfToken = document.cookie
-            .split(';')
-            .find(cookie => cookie.trim().startsWith('csrf_token='))
-            ?.split('=')[1];
+    // Sync player name from display input to hidden field
+    playerNameDisplay.addEventListener('input', function() {
+        playerNameInput.value = this.value;
+    });
 
-        if (csrfToken) {
-            // Add CSRF token as hidden input
-            const csrfInput = document.createElement('input');
-            csrfInput.type = 'hidden';
-            csrfInput.name = 'csrf_token';
-            csrfInput.value = decodeURIComponent(csrfToken);
-            form.appendChild(csrfInput);
+    // Validate and submit form
+    form.addEventListener('submit', function(e) {
+        // Ensure player name is set
+        if (!playerNameInput.value && playerNameDisplay.value) {
+            playerNameInput.value = playerNameDisplay.value;
         }
     });
 });
