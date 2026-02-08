@@ -80,7 +80,8 @@ function setupGlobalKeyHandlers() {
             if (startScreen && startScreen.classList.contains('active')) {
                 // Prevent default (scrolling)
                 e.preventDefault();
-                // Start the game
+                // Switch to game screen and start the game
+                showScreen('game-screen');
                 game.start();
             }
         }
@@ -90,6 +91,7 @@ function setupGlobalKeyHandlers() {
 function setupUIHandlers() {
     // Start button
     document.getElementById('start-btn').addEventListener('click', () => {
+        showScreen('game-screen');
         game.start();
     });
 
@@ -134,6 +136,7 @@ function setupUIHandlers() {
 
     // Restart button
     document.getElementById('restart-btn').addEventListener('click', () => {
+        showScreen('game-screen');
         game.start();
     });
 
