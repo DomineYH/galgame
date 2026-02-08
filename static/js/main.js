@@ -51,7 +51,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         await soundSystem.resume();
     }, { once: true });
 
-    document.body.addEventListener('keydown', async () => {
+    document.body.addEventListener('keydown', async (e) => {
+        // Skip Space key - it's handled by setupGlobalKeyHandlers for starting game
+        if (e.code === 'Space') return;
         await soundSystem.resume();
     }, { once: true });
 
